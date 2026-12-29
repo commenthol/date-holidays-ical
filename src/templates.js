@@ -17,15 +17,21 @@ ${vevents.join('')}END:VCALENDAR
  * @property {string} uid
  */
 
-/** @param {CalendarEvent} event */
-export const tVevent = (event) => `BEGIN:VEVENT
+/**
+ * @param {CalendarEvent} event
+ * @param {boolean} [fullday]
+ */
+export const tVevent = (event, fullday) => {
+  const dateParam = fullday ? ';VALUE=DATE' : ''
+  return `BEGIN:VEVENT
 CREATED:${event.created}
 LAST-MODIFIED:${event.created}
 DTSTAMP:${event.created}
 SUMMARY:${event.summary}
-DTSTART;VALUE=DATE:${event.dtstart}
-DTEND;VALUE=DATE:${event.dtend}${event.description ? `\nDESCRIPTION:${event.description}` : '\n'}
+DTSTART${dateParam}:${event.dtstart}
+DTEND${dateParam}:${event.dtend}${event.description ? `\nDESCRIPTION:${event.description}` : '\n'}
 TRANSP:${event.busy ? 'OPAQUE' : 'TRANSPARENT'}
 UID:${event.uid}
 END:VEVENT
 `
+}

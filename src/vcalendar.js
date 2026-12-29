@@ -117,7 +117,7 @@ function vevent(date, opts = {}) {
     uid: uid()
   }
 
-  return tVevent(event)
+  return tVevent(event, opts.fullday)
 }
 
 /**

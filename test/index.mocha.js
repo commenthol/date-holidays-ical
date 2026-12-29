@@ -18,10 +18,13 @@ function comp(str) {
 }
 
 describe('#ical', function () {
-  it('can generate a calendar for a numeric year without options', function () {
+  it('exports UTC date-times by default', function () {
     const holidays = ical()
     assert.strictEqual(holidays.init('AT', 'k'), true)
-    assert.ok(holidays.calendar(2016).startsWith('BEGIN:VCALENDAR'))
+    assert.match(
+      holidays.calendar(2016),
+      /SUMMARY:Neujahr\nDTSTART:20151231T230000Z\nDTEND:20160101T230000Z\n/
+    )
   })
 })
 
@@ -48,8 +51,8 @@ CREATED:20160130T115547Z
 LAST-MODIFIED:20160130T115547Z
 DTSTAMP:20160130T115547Z
 SUMMARY:Neujahr
-DTSTART;VALUE=DATE:20151231T230000Z
-DTEND;VALUE=DATE:20160101T230000Z
+DTSTART:20151231T230000Z
+DTEND:20160101T230000Z
 DESCRIPTION:public
 TRANSP:OPAQUE
 UID:626441846834495@date-holidays

@@ -19,5 +19,8 @@ export type CalendarEvent = {
  * @property {boolean} busy
  * @property {string} uid
  */
-/** @param {CalendarEvent} event */
-export declare const tVevent: (event: CalendarEvent) => string;
+/**
+ * @param {CalendarEvent} event
+ * @param {boolean} [fullday]
+ */
+export declare const tVevent: (event: CalendarEvent, fullday?: boolean) => string;
